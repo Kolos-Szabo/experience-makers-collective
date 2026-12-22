@@ -1,7 +1,7 @@
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone } from "lucide-react";
-import { org, contact } from "@/data/site";
+import { org, contact, legal } from "@/data/site";
 import { Logo } from "@/components/site/Logo";
 
 const columns = [
@@ -121,9 +121,15 @@ export function Footer() {
 
       <div className="border-t border-cream/15">
         <div className="container-page flex flex-col gap-4 py-6 text-xs text-cream/65 md:flex-row md:items-center md:justify-between">
-          <p>
-            {org.name} · {org.county}
-          </p>
+          <div className="max-w-xl space-y-1">
+            <p className="text-cream/85">{legal.statement}</p>
+            <p>
+              CIF {legal.cif} · {legal.address}
+            </p>
+            <p>
+              {org.name} · {org.county}
+            </p>
+          </div>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             <li>
               <Link to="/legal/confidentialitate" className="hover:text-cream">

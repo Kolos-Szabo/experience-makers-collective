@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Section, Prose } from "@/components/site/Blocks";
-import { contact } from "@/data/site";
+import { contact, legal } from "@/data/site";
 
 export const Route = createFileRoute("/legal/gdpr")({
   head: () => ({
@@ -32,7 +32,12 @@ function GdprPage() {
       />
       <Section>
         <Prose>
-          <h2 className="display-md">Temeiuri legale</h2>
+          <h2 className="display-md">Operatorul de date</h2>
+          <p>
+            {legal.statement} Date de identificare: CIF {legal.cif}, sediul social în{" "}
+            {legal.address}.
+          </p>
+          <h2 className="display-md pt-6">Temeiuri legale</h2>
           <p>
             Consimțământul tău (formulare), interesul legitim al organizației (organizarea
             activităților) și obligațiile legale (raportare, sponsorizări).

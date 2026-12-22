@@ -4,6 +4,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { images, org } from "@/data/site";
 import { VideoFeature } from "@/components/site/VideoFeature";
+import { LegalEntityDetails, LegalStatement } from "@/components/site/LegalEntity";
 
 export const Route = createFileRoute("/despre")({
   head: () => ({
@@ -72,6 +73,14 @@ function AboutPage() {
                   confirmate.
                 </p>
               </Prose>
+            </Reveal>
+
+            <Reveal>
+              <h2 className="display-md">Cine operează proiectul</h2>
+              <LegalStatement className="mt-4 text-lg leading-relaxed text-muted-foreground" />
+              <div className="surface-card mt-6 p-7">
+                <LegalEntityDetails className="sm:grid-cols-2" />
+              </div>
             </Reveal>
 
             <Reveal>

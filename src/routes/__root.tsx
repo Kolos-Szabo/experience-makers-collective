@@ -15,6 +15,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
+import { legal } from "@/data/site";
 
 
 function NotFoundComponent() {
@@ -114,6 +115,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           description:
             "Program social și educațional care creează experiențe outdoor și oportunități de educație non-formală pentru copii și adolescenți din sistemul de protecție a copilului din județul Covasna.",
           areaServed: "Covasna, România",
+          legalName: legal.name,
+          taxID: legal.cif,
+          parentOrganization: { "@type": "NGO", name: legal.name, taxID: legal.cif },
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Aleea Muzeelor, nr. 1, bl. 12, sc. A, ap. 51",
+            addressLocality: "Sfântu Gheorghe",
+            addressRegion: "Covasna",
+            addressCountry: "RO",
+          },
           email: "infoexperienceforall@gmail.com",
           telephone: "+40755011497",
           contactPoint: [

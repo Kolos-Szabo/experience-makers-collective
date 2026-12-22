@@ -48,7 +48,7 @@ export function DonateCallCard({
         Momentan nu avem donații online. Sună-ne și îți explicăm personal cum poți face o donație și
         cum poți contribui la proiect.
       </p>
-      <CallButton className="mt-5 w-full" />
+      <CallButton className="mt-5 h-auto w-full py-3 whitespace-normal" />
       <a
         href={contact.phoneHref}
         className="mt-3 block text-center text-sm font-medium text-primary underline-offset-4 hover:underline"

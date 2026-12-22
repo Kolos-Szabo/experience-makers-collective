@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { donationUses } from "@/data/site";
 import { ContactInline } from "@/components/site/ContactInline";
 import { CallButton, DonateCallCard } from "@/components/site/CallToDonate";
-import { contact } from "@/data/site";
+import { contact, legal } from "@/data/site";
 import { VideoFeature } from "@/components/site/VideoFeature";
 
 export const Route = createFileRoute("/implica-te/doneaza")({
@@ -37,7 +37,7 @@ function DonatePage() {
       <PageHero
         eyebrow="Donează"
         title="Contribuie la următoarea experiență."
-        intro="Nu strângem fonduri pentru a salva pe cineva. Strângem resurse pentru a face posibilă următoarea zi în care un copil încearcă ceva nou. Momentan donațiile se fac prin telefon — sună-ne și îți explicăm personal cum poți contribui."
+        intro="Nu strângem fonduri pentru a salva pe cineva. Strângem resurse pentru a face posibilă următoarea zi în care un copil încearcă ceva nou. Poți contribui prin transfer bancar în contul asociației sau ne poți suna, ca să îți explicăm personal cum poți ajuta."
       >
         <CallButton size="xl" />
         <CallButton label="Sună acum" variant="outline" size="xl" showNumber />
@@ -67,8 +67,31 @@ function DonatePage() {
             </p>
           </div>
 
-          <aside className="space-y-6">
+          <aside className="min-w-0 space-y-6">
             <DonateCallCard title="Sună-ne pentru mai multe informații" />
+
+            <Reveal className="surface-card p-7" delay={40}>
+              <h2 className="text-xl font-bold">Transfer bancar</h2>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Poți susține proiectul și prin transfer în contul asociației.
+              </p>
+              <dl className="mt-5 space-y-4 text-sm">
+                <div>
+                  <dt className="text-muted-foreground">Beneficiar</dt>
+                  <dd className="mt-1 font-medium wrap-break-word">{legal.name}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">CIF</dt>
+                  <dd className="mt-1 font-medium">{legal.cif}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">IBAN</dt>
+                  <dd className="mt-1 font-display font-bold text-primary wrap-break-word">
+                    {legal.iban}
+                  </dd>
+                </div>
+              </dl>
+            </Reveal>
 
             <Reveal className="rounded-xl bg-sand p-7 text-forest-deep" delay={80}>
               <h2 className="text-xl font-bold">Brățara Experience for All</h2>

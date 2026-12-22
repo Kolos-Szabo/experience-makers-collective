@@ -50,6 +50,20 @@ export const org = {
   phone: "+40 755 011 497",
 };
 
+/**
+ * Entitatea juridică ce operează proiectul Experience for All.
+ * Date oficiale — nu se modifică fără confirmarea asociației.
+ */
+export const legal = {
+  name: "ASOCIAȚIA CENTRUL DE EDUCAȚIE NONFORMALĂ KOLOS SZABO",
+  cif: "56037633",
+  address: "Sfântu Gheorghe, Aleea Muzeelor, nr. 1, bl. 12, sc. A, ap. 51, județul Covasna",
+  registrationFile: "7340/305/2026",
+  iban: "RO48 RNCB 0124 1884 2612 0001",
+  statement:
+    "Proiectul Experience for All este dezvoltat și implementat de ASOCIAȚIA CENTRUL DE EDUCAȚIE NONFORMALĂ KOLOS SZABO.",
+};
+
 /** Canalele oficiale de contact — folosite peste tot în site. */
 export const contact = {
   email: "infoexperienceforall@gmail.com",

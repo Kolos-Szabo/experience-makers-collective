@@ -4,6 +4,7 @@ import { PageHero, Section } from "@/components/site/Blocks";
 import { Reveal } from "@/components/site/Reveal";
 import { ContactOptions } from "@/components/site/ContactOptions";
 import { org, contact } from "@/data/site";
+import { LegalEntityDetails, LegalStatement } from "@/components/site/LegalEntity";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -89,6 +90,11 @@ function ContactPage() {
                   <p className="mt-1 font-medium">{org.county}</p>
                 </div>
               </address>
+            </Reveal>
+            <Reveal className="surface-card p-7" delay={60}>
+              <h2 className="text-xl font-bold">Date legale</h2>
+              <LegalStatement className="mt-3 text-sm text-muted-foreground" />
+              <LegalEntityDetails className="mt-5" />
             </Reveal>
             <Reveal className="surface-card p-7" delay={80}>
               <h2 className="text-xl font-bold">Cui ne adresăm</h2>

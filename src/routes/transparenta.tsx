@@ -5,6 +5,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { VideoFeature } from "@/components/site/VideoFeature";
 import { reportCover, reportIntro } from "@/data/report2025";
+import { LegalEntityDetails, LegalStatement } from "@/components/site/LegalEntity";
 
 export const Route = createFileRoute("/transparenta")({
   head: () => ({
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/transparenta")({
       {
         name: "description",
         content:
-          "Raportul de activitate 2025 al programului Experience for All și filmul despre experiențele oferite copiilor din județul Covasna.",
+          "Raportul de activitate 2025, filmul programului Experience for All și datele legale ale ASOCIAȚIEI CENTRUL DE EDUCAȚIE NONFORMALĂ KOLOS SZABO.",
       },
       { property: "og:title", content: "Transparență — Experience for All" },
       {
@@ -64,6 +65,17 @@ function TransparencyPage() {
       </Section>
 
       <VideoFeature eyebrow="02 · Film" tone="muted" autoplay />
+
+      <Section>
+        <Reveal className="mx-auto max-w-3xl">
+          <p className="text-eyebrow text-primary">Date legale</p>
+          <h2 className="display-md mt-4">Asociația care operează proiectul</h2>
+          <LegalStatement className="mt-4 text-lg leading-relaxed text-muted-foreground" />
+          <div className="surface-card mt-8 p-7">
+            <LegalEntityDetails showIban className="sm:grid-cols-2" />
+          </div>
+        </Reveal>
+      </Section>
     </>
   );
 }

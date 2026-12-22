@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Section, Prose } from "@/components/site/Blocks";
-import { contact } from "@/data/site";
+import { contact, legal } from "@/data/site";
 
 export const Route = createFileRoute("/legal/confidentialitate")({
   head: () => ({
@@ -34,7 +34,8 @@ function PrivacyPage() {
         <Prose>
           <h2 className="display-md">Cine este operatorul de date</h2>
           <p>
-            Programul Experience for All, contact: <a href={contact.emailHref} className="text-primary underline underline-offset-4">{contact.email}</a>.
+            {legal.name}, CIF {legal.cif}, cu sediul în {legal.address} — asociația care dezvoltă
+            și implementează proiectul Experience for All. Contact:{" "}<a href={contact.emailHref} className="text-primary underline underline-offset-4">{contact.email}</a>.
           </p>
           <h2 className="display-md pt-6">Ce date colectăm</h2>
           <p>
