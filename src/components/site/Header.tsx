@@ -25,6 +25,7 @@ const secondaryNav = [
   { to: "/galerie-foto", label: "Galerie foto" },
   { to: "/transparenta", label: "Transparență" },
   { to: "/raport-de-activitate-2025", label: "Raport 2025" },
+  { to: "/raport-de-activitate-2026", label: "Raport 2026" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -109,7 +110,7 @@ export function Header() {
           <a
             href={contact.phoneHref}
             aria-label="Sună Experience for All"
-            className="hidden items-center gap-2 whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-foreground 2xl:inline-flex"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-foreground min-[1800px]:inline-flex"
           >
             <Phone className="size-4" aria-hidden="true" />
             {contact.phoneDisplay}

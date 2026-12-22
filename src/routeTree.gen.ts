@@ -17,6 +17,7 @@ import { Route as GalerieRouteImport } from './routes/galerie'
 import { Route as GalerieFotoRouteImport } from './routes/galerie-foto'
 import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as RaportDeActivitate2025RouteImport } from './routes/raport-de-activitate-2025'
+import { Route as RaportDeActivitate2026RouteImport } from './routes/raport-de-activitate-2026'
 import { Route as ResurseRouteImport } from './routes/resurse'
 import { Route as SigurantaRouteImport } from './routes/siguranta'
 import { Route as TransparentaRouteImport } from './routes/transparenta'
@@ -70,6 +71,11 @@ const ImpactRoute = ImpactRouteImport.update({
 const RaportDeActivitate2025Route = RaportDeActivitate2025RouteImport.update({
   id: '/raport-de-activitate-2025',
   path: '/raport-de-activitate-2025',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RaportDeActivitate2026Route = RaportDeActivitate2026RouteImport.update({
+  id: '/raport-de-activitate-2026',
+  path: '/raport-de-activitate-2026',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResurseRoute = ResurseRouteImport.update({
@@ -153,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/galerie-foto': typeof GalerieFotoRoute
   '/impact': typeof ImpactRoute
   '/raport-de-activitate-2025': typeof RaportDeActivitate2025Route
+  '/raport-de-activitate-2026': typeof RaportDeActivitate2026Route
   '/resurse': typeof ResurseRoute
   '/siguranta': typeof SigurantaRoute
   '/transparenta': typeof TransparentaRoute
@@ -177,6 +184,7 @@ export interface FileRoutesByTo {
   '/galerie-foto': typeof GalerieFotoRoute
   '/impact': typeof ImpactRoute
   '/raport-de-activitate-2025': typeof RaportDeActivitate2025Route
+  '/raport-de-activitate-2026': typeof RaportDeActivitate2026Route
   '/resurse': typeof ResurseRoute
   '/siguranta': typeof SigurantaRoute
   '/transparenta': typeof TransparentaRoute
@@ -202,6 +210,7 @@ export interface FileRoutesById {
   '/galerie-foto': typeof GalerieFotoRoute
   '/impact': typeof ImpactRoute
   '/raport-de-activitate-2025': typeof RaportDeActivitate2025Route
+  '/raport-de-activitate-2026': typeof RaportDeActivitate2026Route
   '/resurse': typeof ResurseRoute
   '/siguranta': typeof SigurantaRoute
   '/transparenta': typeof TransparentaRoute
@@ -228,6 +237,7 @@ export interface FileRouteTypes {
     | '/galerie-foto'
     | '/impact'
     | '/raport-de-activitate-2025'
+    | '/raport-de-activitate-2026'
     | '/resurse'
     | '/siguranta'
     | '/transparenta'
@@ -252,6 +262,7 @@ export interface FileRouteTypes {
     | '/galerie-foto'
     | '/impact'
     | '/raport-de-activitate-2025'
+    | '/raport-de-activitate-2026'
     | '/resurse'
     | '/siguranta'
     | '/transparenta'
@@ -276,6 +287,7 @@ export interface FileRouteTypes {
     | '/galerie-foto'
     | '/impact'
     | '/raport-de-activitate-2025'
+    | '/raport-de-activitate-2026'
     | '/resurse'
     | '/siguranta'
     | '/transparenta'
@@ -301,6 +313,7 @@ export interface RootRouteChildren {
   GalerieFotoRoute: typeof GalerieFotoRoute
   ImpactRoute: typeof ImpactRoute
   RaportDeActivitate2025Route: typeof RaportDeActivitate2025Route
+  RaportDeActivitate2026Route: typeof RaportDeActivitate2026Route
   ResurseRoute: typeof ResurseRoute
   SigurantaRoute: typeof SigurantaRoute
   TransparentaRoute: typeof TransparentaRoute
@@ -373,6 +386,13 @@ declare module '@tanstack/react-router' {
       path: '/raport-de-activitate-2025'
       fullPath: '/raport-de-activitate-2025'
       preLoaderRoute: typeof RaportDeActivitate2025RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/raport-de-activitate-2026': {
+      id: '/raport-de-activitate-2026'
+      path: '/raport-de-activitate-2026'
+      fullPath: '/raport-de-activitate-2026'
+      preLoaderRoute: typeof RaportDeActivitate2026RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resurse': {
@@ -485,6 +505,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalerieFotoRoute: GalerieFotoRoute,
   ImpactRoute: ImpactRoute,
   RaportDeActivitate2025Route: RaportDeActivitate2025Route,
+  RaportDeActivitate2026Route: RaportDeActivitate2026Route,
   ResurseRoute: ResurseRoute,
   SigurantaRoute: SigurantaRoute,
   TransparentaRoute: TransparentaRoute,

@@ -5,21 +5,22 @@ import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { VideoFeature } from "@/components/site/VideoFeature";
 import { reportCover, reportIntro } from "@/data/report2025";
+import { report2026Cover, report2026Intro } from "@/data/report2026";
 import { LegalEntityDetails, LegalStatement } from "@/components/site/LegalEntity";
 
 export const Route = createFileRoute("/transparenta")({
   head: () => ({
     meta: [
-      { title: "Transparență — Raport de activitate 2025 | Experience for All" },
+      { title: "Transparență — Rapoarte de activitate | Experience for All" },
       {
         name: "description",
         content:
-          "Raportul de activitate 2025, filmul programului Experience for All și datele legale ale ASOCIAȚIEI CENTRUL DE EDUCAȚIE NONFORMALĂ KOLOS SZABO.",
+          "Rapoartele de activitate 2025 și 2026, filmul programului Experience for All și datele legale ale ASOCIAȚIEI CENTRUL DE EDUCAȚIE NONFORMALĂ KOLOS SZABO.",
       },
       { property: "og:title", content: "Transparență — Experience for All" },
       {
         property: "og:description",
-        content: "Raportul de activitate 2025 și filmul programului Experience for All.",
+        content: "Rapoartele de activitate 2025 și 2026 și filmul programului Experience for All.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/transparenta" },
@@ -30,37 +31,57 @@ export const Route = createFileRoute("/transparenta")({
   component: TransparencyPage,
 });
 
+const reports = [
+  {
+    to: "/raport-de-activitate-2025",
+    title: "Raport de activitate 2025",
+    cta: "Citește raportul 2025",
+    text: reportIntro[0] ?? "",
+    image: reportCover ?? report2026Cover,
+  },
+  {
+    to: "/raport-de-activitate-2026",
+    title: "Raport de activitate 2026",
+    cta: "Citește raportul 2026",
+    text: report2026Intro.paragraphs[0] ?? "",
+    image: report2026Cover,
+  },
+] as const;
+
 function TransparencyPage() {
   return (
     <>
-      <PageHero eyebrow="Transparență" title="Raport de activitate și film" />
+      <PageHero eyebrow="Transparență" title="Rapoarte de activitate și film" />
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <Reveal>
-            {reportCover && (
+        <Reveal>
+          <p className="text-eyebrow text-primary">01 · Rapoarte</p>
+          <h2 className="display-lg mt-4">Rapoarte de activitate</h2>
+        </Reveal>
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
+          {reports.map((r, i) => (
+            <Reveal key={r.to} delay={i * 100} className="surface-card flex flex-col overflow-hidden">
               <img
-                src={reportCover.src}
-                alt={reportCover.alt}
+                src={r.image.src}
+                alt={r.image.alt}
                 width={1280}
-                height={960}
+                height={720}
                 loading="lazy"
-                className="aspect-4/3 w-full rounded-xl object-cover shadow-[var(--shadow-lift)]"
+                className="aspect-16/9 w-full object-cover"
               />
-            )}
-          </Reveal>
-          <Reveal delay={100}>
-            <p className="text-eyebrow text-primary">01 · Raport</p>
-            <h2 className="display-lg mt-4">Raport de activitate 2025</h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{reportIntro[0]}</p>
-            <div className="mt-8">
-              <Button asChild size="lg">
-                <Link to="/raport-de-activitate-2025">
-                  Citește raportul de activitate 2025 <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-            </div>
-          </Reveal>
+              <div className="flex flex-1 flex-col p-7">
+                <h3 className="text-2xl font-bold md:text-3xl">{r.title}</h3>
+                <p className="mt-4 flex-1 leading-relaxed text-muted-foreground">{r.text}</p>
+                <div className="mt-6">
+                  <Button asChild size="lg">
+                    <Link to={r.to}>
+                      {r.cta} <ArrowRight className="size-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </Section>
 

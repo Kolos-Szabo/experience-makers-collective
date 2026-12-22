@@ -23,6 +23,7 @@ const staticPages = [
   "/siguranta",
   "/transparenta",
   "/raport-de-activitate-2025",
+  "/raport-de-activitate-2026",
   "/experiente/",
   "/experiente/scufundari",
   "/experiente/escalada",

@@ -30,6 +30,7 @@ const columns = [
       { to: "/impact", label: "Impact" },
       { to: "/transparenta", label: "Transparență" },
       { to: "/raport-de-activitate-2025", label: "Raport de activitate 2025" },
+      { to: "/raport-de-activitate-2026", label: "Raport de activitate 2026" },
       { to: "/siguranta", label: "Siguranța copiilor" },
       { to: "/legal/protectia-copilului", label: "Protecția imaginii" },
     ],
