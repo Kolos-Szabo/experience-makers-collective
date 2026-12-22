@@ -120,9 +120,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           parentOrganization: { "@type": "NGO", name: legal.name, taxID: legal.cif },
           address: {
             "@type": "PostalAddress",
-            streetAddress: "Aleea Muzeelor, nr. 1, bl. 12, sc. A, ap. 51",
+            streetAddress: "Aleea Muzeelor",
             addressLocality: "Sfântu Gheorghe",
-            addressRegion: "Covasna",
             addressCountry: "RO",
           },
           email: "infoexperienceforall@gmail.com",

@@ -57,7 +57,8 @@ export const org = {
 export const legal = {
   name: "ASOCIAȚIA CENTRUL DE EDUCAȚIE NONFORMALĂ KOLOS SZABO",
   cif: "56037633",
-  address: "Sfântu Gheorghe, Aleea Muzeelor, nr. 1, bl. 12, sc. A, ap. 51, județul Covasna",
+  /** Adresa afișată public (formă simplificată, fără număr, bloc, scară, apartament). */
+  address: "România, Sfântu Gheorghe, Aleea Muzeelor",
   registrationFile: "7340/305/2026",
   iban: "RO48 RNCB 0124 1884 2612 0001",
   statement:
