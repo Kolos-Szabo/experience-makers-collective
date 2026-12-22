@@ -18,6 +18,10 @@ import teamAdventureLogo from "@/assets/partener-team-adventure.png.asset.json";
 import visitCovasnaLogo from "@/assets/partener-visit-covasna.png.asset.json";
 import wsaGroupLogo from "@/assets/partener-wsa-group.png.asset.json";
 import wolfAdventuresLogo from "@/assets/partener-wolf-adventures.png.asset.json";
+import primariaIntorsuraBuzauluiLogo from "@/assets/partener-primaria-intorsura-buzaului.png.asset.json";
+import whiteSharkLogo from "@/assets/partener-white-shark.png.asset.json";
+import lalaCampLogo from "@/assets/partener-lala-camp.png.asset.json";
+import boniBoxLogo from "@/assets/partener-boni-box.png.asset.json";
 import zamatLogo from "@/assets/partener-zamat-cafenea.png.asset.json";
 
 export type Partner = {
@@ -27,6 +31,8 @@ export type Partner = {
   url?: string;
   /** Logo-uri late au nevoie de mai multă lățime pentru a arăta echilibrat. */
   wide?: boolean;
+  /** Logo-uri înalte (steme cu text dedesubt) au nevoie de mai multă înălțime. */
+  tall?: boolean;
 };
 
 /** Partenerii Experience for All — prezentare unitară, fără categorii. */
@@ -55,4 +61,8 @@ export const partners: Partner[] = [
   { name: "D4ti Barber Shop", logo: d4tiBarberShopLogo.url },
   { name: "Happy Kids Park", logo: happyKidsParkLogo.url, wide: true },
   { name: "Wolf Adventures", logo: wolfAdventuresLogo.url },
+  { name: "Primăria Orașului Întorsura Buzăului", logo: primariaIntorsuraBuzauluiLogo.url, tall: true },
+  { name: "K.E.L. White Shark – Sport and Camps", logo: whiteSharkLogo.url },
+  { name: "LALA Camp", logo: lalaCampLogo.url },
+  { name: "Boni Box – dog grooming", logo: boniBoxLogo.url },
 ];

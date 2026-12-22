@@ -12,6 +12,7 @@ function PartnerLogo({ partner }: { partner: Partner }) {
       className={cn(
         "max-h-14 w-auto max-w-[85%] object-contain transition-opacity duration-300 sm:max-h-16",
         partner.wide && "max-h-9 sm:max-h-10",
+        partner.tall && "max-h-20 sm:max-h-24",
       )}
     />
   );
@@ -41,7 +42,7 @@ export function PartnersGrid({ className }: { className?: string }) {
   return (
     <ul
       className={cn(
-        "grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-5",
+        "grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-card sm:grid-cols-3 lg:grid-cols-5",
         className,
       )}
     >
@@ -50,7 +51,7 @@ export function PartnersGrid({ className }: { className?: string }) {
           as="li"
           key={p.name}
           delay={i * 40}
-          className="flex min-h-24 items-center justify-center bg-card px-4 py-6 sm:min-h-28"
+          className="flex min-h-24 items-center justify-center bg-card px-4 py-6 shadow-[0_0_0_1px_var(--color-border)] sm:min-h-28"
         >
           <PartnerLogo partner={p} />
         </Reveal>
