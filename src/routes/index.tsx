@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Compass, HeartHandshake, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Compass, FileText, HeartHandshake, ShieldCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
@@ -9,7 +9,9 @@ import { PartnersGrid } from "@/components/site/Partners";
 import { GalleryGrid } from "@/components/site/GalleryGrid";
 import { getFeaturedPhotos } from "@/data/gallery";
 import { VideoFeature } from "@/components/site/VideoFeature";
-import { reportCover, reportIntro } from "@/data/report2025";
+import { reportCover } from "@/data/report2025";
+import { report2026Cover } from "@/data/report2026";
+import report2026Pdf from "@/assets/raport-2026/raport-de-activitate-2026.pdf.asset.json";
 import {
   images,
   experiences,
@@ -76,6 +78,23 @@ const helpPaths = [
   },
 ];
 
+const annualReports = [
+  {
+    year: 2025,
+    to: "/raport-de-activitate-2025" as const,
+    pdf: undefined,
+    image: reportCover ?? report2026Cover,
+    text: "Cele 18 activități sportive, recreative, educative și creative organizate în 2025 pentru copiii și adolescenții din sistemul de protecție a copilului din județul Covasna.",
+  },
+  {
+    year: 2026,
+    to: "/raport-de-activitate-2026" as const,
+    pdf: report2026Pdf.url,
+    image: report2026Cover,
+    text: "Activitățile desfășurate în 2026: escaladă, scufundări, înot, ateliere creative, drumeții și tabere pentru copiii și adolescenții din casele familiale.",
+  },
+];
+
 function HomePage() {
   return (
     <>
@@ -121,36 +140,72 @@ function HomePage() {
         intro="Copii, voluntari și natură — câteva minute din experiențele Experience for All."
       />
 
-      {/* RAPORT 2025 */}
+      {/* RAPOARTE DE ACTIVITATE */}
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <Reveal>
-            {reportCover && (
-              <img
-                src={reportCover.src}
-                alt={reportCover.alt}
-                width={1280}
-                height={800}
-                loading="lazy"
-                className="aspect-4/3 w-full rounded-xl object-cover shadow-[var(--shadow-lift)]"
-              />
-            )}
-          </Reveal>
-          <Reveal delay={100}>
-            <p className="text-eyebrow text-primary">Raport de activitate 2025</p>
-            <h2 className="display-lg mt-4">Activitățile desfășurate în anul 2025</h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{reportIntro[0]}</p>
-            <div className="mt-8">
-              <Button asChild size="lg">
-                <Link to="/raport-de-activitate-2025">
-                  Citește raportul de activitate 2025 <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-            </div>
-          </Reveal>
-        </div>
+        <SectionHeading
+          eyebrow="Transparență"
+          title="Rapoarte de activitate"
+          intro="Descoperă activitățile și realizările asociației din anii trecuți: tot ce am făcut împreună cu copiii, an de an."
+          align="center"
+        />
+        <ul className="mt-12 grid gap-8 md:grid-cols-2">
+          {annualReports.map((r, i) => (
+            <Reveal
+              as="li"
+              key={r.year}
+              delay={i * 100}
+              className="surface-card flex flex-col overflow-hidden"
+            >
+              <div className="relative">
+                <img
+                  src={r.image.src}
+                  alt={r.image.alt}
+                  width={1280}
+                  height={720}
+                  loading="lazy"
+                  className="aspect-16/9 w-full object-cover"
+                />
+                <span className="font-display absolute left-4 top-4 rounded-full bg-primary px-4 py-1.5 text-lg font-extrabold text-primary-foreground shadow-[var(--shadow-soft)]">
+                  {r.year}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-7">
+                <h3 className="text-2xl font-bold md:text-3xl">Raport de activitate {r.year}</h3>
+                <p className="mt-4 flex-1 leading-relaxed text-muted-foreground">{r.text}</p>
+                <div className="mt-6">
+                  {r.pdf ? (
+                    <Button asChild size="lg" className="w-full sm:w-auto">
+                      <a href={r.pdf} target="_blank" rel="noopener noreferrer">
+                        <FileText className="size-4" aria-hidden="true" />
+                        Consultă raportul {r.year}
+                      </a>
+                    </Button>
+                  ) : (
+                    <Button asChild size="lg" className="w-full sm:w-auto">
+                      <Link to={r.to}>
+                        <FileText className="size-4" aria-hidden="true" />
+                        Consultă raportul {r.year}
+                      </Link>
+                    </Button>
+                  )}
+                </div>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  {r.pdf ? (
+                    <>
+                      Document PDF, se deschide într-o filă nouă ·{" "}
+                      <Link to={r.to} className="font-medium text-primary underline-offset-4 hover:underline">
+                        Citește pe site
+                      </Link>
+                    </>
+                  ) : (
+                    "Se deschide pe site, cu toate cele 18 activități"
+                  )}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
       </Section>
-
 
       {/* 02 — DE CE EXISTĂ */}
       <Section>
