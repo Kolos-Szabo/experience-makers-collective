@@ -1,6 +1,6 @@
 /** Fotografiile originale din Raportul de activitate 2026 (extrase din PDF). Generat — nu edita manual. */
 import mcoperta from "@/assets/raport-2026/raport-2026-coperta.jpg.asset.json";
-import mparteneri_principali from "@/assets/raport-2026/raport-2026-parteneri-principali.png.asset.json";
+import mparteneri_principali from "@/assets/raport-2026/raport-2026-parteneri-principali-v2.png.asset.json";
 import mparteneri_sustinere from "@/assets/raport-2026/raport-2026-parteneri-sustinere.png.asset.json";
 import m01_a from "@/assets/raport-2026/raport-2026-01-a.jpg.asset.json";
 import m01_b from "@/assets/raport-2026/raport-2026-01-b.jpg.asset.json";

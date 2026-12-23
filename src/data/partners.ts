@@ -10,7 +10,7 @@ import levelUpLogo from "@/assets/partener-level-up.png.asset.json";
 import magicDiveLogo from "@/assets/partener-magic-dive.png.asset.json";
 import milbonLogo from "@/assets/partener-milbon.png.asset.json";
 import myLakeLogo from "@/assets/partener-my-lake.png.asset.json";
-import mymedCenterLogo from "@/assets/partener-mymed-center.png.asset.json";
+import mymedCenterLogo from "@/assets/partener-mymed-center-2026.png.asset.json";
 import polarisFlowerShopLogo from "@/assets/partener-polaris-flower-shop.png.asset.json";
 import proDriveTeamLogo from "@/assets/partener-pro-drive-team.png.asset.json";
 import roviLogo from "@/assets/partener-rovi.png.asset.json";
